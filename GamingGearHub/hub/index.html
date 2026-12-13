@@ -1,0 +1,884 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Gaming Gear Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23111827' stroke='%2360a5fa' stroke-width='2'/%3E%3Cpath d='M10 16h12M16 10v12' stroke='%2393c5fd' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    @font-face {
+      font-family: "Pixelify Sans";
+      src: url("/hub/fonts/pixelify-sans-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "VT323";
+      src: url("/hub/fonts/vt323-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      /* Cozy pixel night palette */
+      --ink: #0a0714;
+      --night: #0e0a1b;
+      --night-2: #171029;
+      --plum: #241a42;
+      --plum-2: #3b2c66;
+      --panel: #1d1536;
+      --cream: #ffe9c7;
+      --cream-dim: #d8c9ef;
+      --muted: #b9a8d6;
+      --mint: #8ee6c8;
+      --mint-deep: #4fbfa2;
+      --lavender: #c0a8ff;
+      --lavender-deep: #7c5cd6;
+      --peach: #ffb27a;
+      --gold: #ffd166;
+      --ok: #7ee787;
+      --pixel-shadow: 10px 10px 0 rgba(5, 3, 12, .55);
+      --radius: 0px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scrollbar-color: var(--plum-2) var(--night); }
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      position: relative;
+      font-family: "VT323", "Consolas", monospace;
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--cream-dim);
+      background-color: var(--night);
+      background-image:
+        radial-gradient(2px 2px at 22px 28px, rgba(255, 233, 199, .9) 50%, transparent 51%),
+        radial-gradient(2px 2px at 128px 86px, rgba(192, 168, 255, .85) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 64px 150px, rgba(255, 233, 199, .65) 50%, transparent 51%),
+        radial-gradient(2px 2px at 214px 44px, rgba(142, 230, 200, .7) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 266px 130px, rgba(255, 233, 199, .75) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 176px 184px, rgba(192, 168, 255, .6) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 36px 214px, rgba(142, 230, 200, .55) 50%, transparent 51%),
+        linear-gradient(180deg, #1a1133 0%, #120c22 48%, #0a0714 100%);
+      background-size: 300px 240px, 300px 240px, 300px 240px, 300px 240px, 300px 240px, 300px 240px, 300px 240px, 100% 100%;
+      min-height: 100vh;
+    }
+
+    /* Soft night-sky glow above the starfield */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(1100px 620px at 50% -12%, rgba(124, 92, 214, .28), transparent 62%),
+        radial-gradient(800px 500px at 92% 8%, rgba(79, 191, 162, .12), transparent 60%);
+    }
+
+    ::selection { background: var(--lavender); color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 30px 22px 44px;
+    }
+
+    /* ---------- Header ---------- */
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 4px 2px 28px; }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .logo {
+      width: 54px; height: 54px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 21px; font-weight: 700; letter-spacing: .02em;
+      color: #0d2a22;
+      background: linear-gradient(180deg, #b6f7e1 0%, var(--mint) 45%, var(--mint-deep) 100%);
+      border: 3px solid var(--ink);
+      box-shadow: 0 0 0 3px var(--plum-2), 5px 5px 0 rgba(5, 3, 12, .65);
+      animation: gh-float 4.5s ease-in-out infinite;
+    }
+    @keyframes gh-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 27px; font-weight: 700; letter-spacing: .01em; line-height: 1.1;
+      color: var(--cream);
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+    .brand p { margin: 5px 0 0; font-size: 18px; color: var(--muted); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 13px 6px;
+      background: var(--night-2);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--mint);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .dot {
+      width: 9px; height: 9px; flex: 0 0 auto;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(126, 231, 135, .16);
+      animation: gh-blink 2.6s steps(2, end) infinite;
+    }
+    @keyframes gh-blink { 50% { opacity: .35; } }
+
+    /* ---------- Hero / game window ---------- */
+    .hero {
+      position: relative;
+      margin-bottom: 26px;
+      background: linear-gradient(180deg, var(--night-2) 0%, var(--panel) 100%);
+      border: 3px solid var(--ink);
+      box-shadow: 0 0 0 3px var(--plum-2), var(--pixel-shadow);
+    }
+    .windowbar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 13px 7px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 6px, transparent 6px 12px),
+        linear-gradient(180deg, var(--plum-2) 0%, var(--plum) 100%);
+      border-bottom: 3px solid var(--ink);
+      color: var(--cream);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots i {
+      display: block; width: 10px; height: 10px;
+      background: var(--peach); border: 2px solid var(--ink);
+    }
+    .win-dots i:nth-child(2) { background: var(--gold); }
+    .win-dots i:nth-child(3) { background: var(--mint); }
+    .win-tag {
+      margin-left: auto;
+      padding: 2px 8px 1px;
+      font-size: 11px; letter-spacing: .1em;
+      color: var(--lavender);
+      border: 2px solid rgba(192, 168, 255, .35);
+      background: rgba(10, 7, 20, .35);
+    }
+    .hero-body { padding: 26px 28px 28px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 14px;
+      padding: 4px 10px 3px;
+      color: var(--mint);
+      background: rgba(79, 191, 162, .1);
+      border: 2px solid rgba(142, 230, 200, .3);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .hero h2 {
+      margin: 0;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height: 1.08; letter-spacing: .005em;
+      color: var(--cream);
+      text-shadow: 3px 3px 0 var(--ink);
+    }
+    .hero h2 .grad {
+      background: linear-gradient(90deg, var(--mint) 0%, var(--lavender) 55%, var(--peach) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(3px 3px 0 var(--ink));
+    }
+    .hero .lead {
+      margin: 16px 0 0; max-width: 780px;
+      color: var(--cream-dim); font-size: 21px; line-height: 1.55;
+    }
+    .hero .lead strong { color: var(--gold); font-weight: 400; }
+    .hero-actions { margin-top: 22px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      appearance: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 18px 10px;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 16px; font-weight: 600; letter-spacing: .02em; line-height: 1.1;
+      color: var(--cream);
+      background: var(--plum);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer; text-decoration: none;
+      transition: transform .08s steps(2, end), box-shadow .08s steps(2, end), background .12s linear;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--plum-2); }
+    .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.primary {
+      background: linear-gradient(180deg, #b6f7e1 0%, var(--mint) 45%, var(--mint-deep) 100%);
+      color: #0d2a22;
+    }
+    .btn.primary:hover { background: #a5f2d8; }
+    .btn.ghost { background: transparent; color: var(--cream-dim); }
+    .btn.ghost:hover { background: rgba(192, 168, 255, .12); }
+    .btn .kbd {
+      font-family: "VT323", monospace;
+      font-size: 15px; line-height: 1;
+      padding: 3px 7px 2px;
+      color: inherit;
+      background: rgba(10, 7, 20, .14);
+      border: 2px solid currentColor;
+      opacity: .8;
+    }
+    .btn.primary .kbd { background: rgba(13, 42, 34, .12); }
+
+    /* ---------- Cards ---------- */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .card {
+      position: relative;
+      display: flex; flex-direction: column;
+      min-height: 300px;
+      padding: 22px;
+      background: linear-gradient(180deg, var(--night-2) 0%, var(--panel) 100%);
+      border: 3px solid var(--ink);
+      box-shadow: 0 0 0 3px var(--plum-2), 8px 8px 0 rgba(5, 3, 12, .55);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 3px var(--lavender-deep), 10px 10px 0 rgba(5, 3, 12, .6);
+    }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+
+    .card .icon {
+      width: 48px; height: 48px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      background: var(--plum);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--mint);
+    }
+    .card .icon.purple { color: var(--lavender); }
+    .card .icon.gold { color: var(--gold); }
+    .card .icon svg { width: 24px; height: 24px; }
+
+    .tag {
+      padding: 4px 9px 3px;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: #0d2a22;
+      background: var(--mint);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      white-space: nowrap;
+    }
+    .tag.purple { background: var(--lavender); color: #231340; }
+    .tag.gold { background: var(--gold); color: #3a2800; }
+
+    .card h3 {
+      margin: 0;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 25px; font-weight: 700; letter-spacing: .01em;
+      color: var(--cream);
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+    .card .desc { margin: 9px 0 0; color: var(--muted); font-size: 19px; line-height: 1.5; }
+
+    .meta { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+    .meta li { display: flex; gap: 12px; align-items: flex-start; color: var(--cream-dim); font-size: 18px; line-height: 1.45; }
+    .meta li strong { color: var(--mint); font-weight: 400; }
+    .meta .k {
+      flex: 0 0 auto; min-width: 86px;
+      padding-top: 2px;
+      color: var(--lavender);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    }
+
+    .spacer { flex: 1; }
+    .card-actions { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn.small { padding: 9px 13px 8px; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); }
+    .btn.small:hover { box-shadow: 5px 5px 0 var(--ink); }
+
+    /* Full-width utility card (Testing tools) */
+    .card-wide {
+      grid-column: 1 / -1;
+      min-height: 0;
+      flex-direction: row; align-items: center; justify-content: space-between;
+      gap: 22px;
+      padding: 20px 22px;
+    }
+    .wide-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .wide-left .desc { margin: 4px 0 0; }
+    .wide-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+
+    /* ---------- Note + footer ---------- */
+    .note {
+      margin-top: 24px;
+      padding: 16px 18px 15px;
+      color: var(--muted);
+      font-size: 19px; line-height: 1.5;
+      background: rgba(36, 26, 66, .5);
+      border: 3px dashed var(--plum-2);
+    }
+    .note strong { color: var(--mint); font-weight: 400; }
+    .note em { color: var(--cream); font-style: normal; }
+
+    .footer {
+      margin-top: 26px;
+      padding: 14px 2px 0;
+      border-top: 3px dashed var(--plum-2);
+      display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      color: var(--muted); font-size: 17px;
+    }
+    .footer code {
+      font-family: "VT323", monospace;
+      font-size: 17px;
+      padding: 2px 7px 1px;
+      color: var(--mint);
+      background: rgba(10, 7, 20, .6);
+      border: 2px solid var(--plum-2);
+    }
+    a.inline { color: var(--mint); text-decoration: none; }
+    a.inline:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- Embedded configurator view (stays inside the launcher) ---------- */
+    body.app-open { overflow: hidden; }
+
+    #app {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; flex-direction: column;
+      background: var(--night);
+      visibility: hidden; opacity: 0; pointer-events: none;
+      transition: opacity .14s ease;
+    }
+    body.app-open #app { visibility: visible; opacity: 1; pointer-events: auto; }
+
+    .appbar {
+      flex: 0 0 auto;
+      display: flex; align-items: center; gap: 12px;
+      padding: 9px 14px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 6px, transparent 6px 12px),
+        linear-gradient(180deg, var(--plum) 0%, var(--night-2) 100%);
+      border-bottom: 3px solid var(--ink);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      z-index: 3;
+    }
+    .navbtn {
+      appearance: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px 7px;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 14px; font-weight: 600; letter-spacing: .02em;
+      color: var(--cream);
+      background: var(--plum);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer; text-decoration: none;
+      transition: transform .08s steps(2, end), box-shadow .08s steps(2, end), background .12s linear;
+      white-space: nowrap;
+    }
+    .navbtn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); background: var(--plum-2); }
+    .navbtn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .navbtn svg { width: 16px; height: 16px; }
+    .navbtn.icon { padding: 6px 10px 5px; font-size: 19px; line-height: 1; }
+    .navbtn.primary { background: var(--mint); color: #0d2a22; }
+
+    .seg {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px;
+      background: rgba(10, 7, 20, .55);
+      border: 3px solid var(--ink);
+      box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .45);
+      max-width: 100%; overflow-x: auto; scrollbar-width: none;
+    }
+    .seg::-webkit-scrollbar { display: none; }
+    .seg-btn {
+      appearance: none; border: 2px solid transparent;
+      background: transparent; color: var(--muted);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px 5px; white-space: nowrap;
+      transition: background .12s linear, color .12s linear;
+    }
+    .seg-btn:hover { color: var(--cream); background: rgba(192, 168, 255, .12); }
+    .seg-btn.active {
+      color: #0d2a22; background: var(--mint);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .seg-dot { width: 9px; height: 9px; flex: 0 0 auto; border: 1.5px solid var(--ink); }
+    .seg-dot.blue { background: var(--lavender); }
+    .seg-dot.purple { background: var(--peach); }
+    .seg-dot.green { background: var(--mint); }
+    .seg-dot.gold { background: var(--gold); }
+
+    .appbar-meta { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; margin-left: 2px; }
+    .appbar-meta strong {
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: .01em; color: var(--cream);
+    }
+    .appbar-meta span { font-size: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .appbar-spacer { flex: 1 1 auto; }
+    .appbar-actions { display: flex; align-items: center; gap: 8px; }
+
+    .frames { position: relative; flex: 1 1 auto; min-height: 0; background: var(--night); }
+    .frame { position: absolute; inset: 0; visibility: hidden; z-index: 0; }
+    .frame.active { visibility: visible; z-index: 1; }
+    .frame iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+    .frame-loading {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      background:
+        radial-gradient(700px 380px at 50% 20%, rgba(124, 92, 214, .18), transparent 65%),
+        linear-gradient(180deg, var(--night-2), var(--night));
+      color: var(--cream);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 15px; font-weight: 600; letter-spacing: .04em;
+      transition: opacity .18s ease, visibility .18s ease;
+    }
+    .frame-loading.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .spinner {
+      width: 18px; height: 18px;
+      background: var(--mint);
+      border: 3px solid var(--ink);
+      box-shadow: 0 0 0 3px rgba(142, 230, 200, .18);
+      animation: gh-spin 1s steps(8, end) infinite;
+    }
+    @keyframes gh-spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .top { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 1080px) { .appbar-meta { display: none; } }
+    @media (max-width: 820px) {
+      .appbar { gap: 8px; padding: 8px 10px; flex-wrap: wrap; }
+      .navbtn .navbtn-label { display: none; }
+      .navbtn { padding: 8px 10px 7px; }
+      .seg { order: 3; width: 100%; }
+      .appbar-actions { gap: 6px; }
+    }
+    @media (max-width: 640px) {
+      .card-wide { flex-direction: column; align-items: flex-start; }
+      .wide-right { justify-content: flex-start; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 18px; }
+      .wrap { padding: 22px 14px 34px; }
+      .hero-body { padding: 20px 18px 22px; }
+      .seg-btn { padding: 6px 9px 5px; font-size: 13px; }
+      .meta li { flex-direction: column; gap: 2px; }
+      .meta .k { min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="home">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">GG</div>
+        <div>
+          <h1>Gaming Gear Hub</h1>
+          <p>One local home for your mouse and keyboard web configurators</p>
+        </div>
+      </div>
+      <div class="pill"><span class="dot" aria-hidden="true"></span>Local server running</div>
+    </div>
+
+    <section class="hero">
+      <div class="windowbar" aria-hidden="true">
+        <span class="win-dots"><i></i><i></i><i></i></span>
+        <span>gear_hub.exe</span>
+        <span class="win-tag">cozy build</span>
+      </div>
+      <div class="hero-body">
+        <div class="eyebrow">&#10022; Unified control panel</div>
+        <h2>Mouse + Keyboard. <span class="grad">One hub.</span></h2>
+        <p class="lead">
+          Open either configurator right here inside the launcher &mdash; no extra browser tabs.
+          Each device still connects separately through its own browser connection flow (just like before),
+          and a <strong>Back</strong> button always returns you to this front page.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/mouse/" data-open-view="mouse">
+            Mouse settings
+            <span class="kbd">WebHID</span>
+          </a>
+          <a class="btn" href="/keyboard/" data-open-view="keyboard">
+            Keyboard settings
+            <span class="kbd">WebHID</span>
+          </a>
+          <a class="btn ghost" href="/mouse/beastx.html" data-open-view="beastx">
+            Beast X 4K (v1)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0-6 6v4a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6Z"/>
+              <path d="M12 7v4M9 9h6"/>
+            </svg>
+          </div>
+          <span class="tag">Mouse</span>
+        </div>
+        <h3>WLmouse Web Hub</h3>
+        <p class="desc">Configure supported WLmouse devices using the official web hub mirror. Connection is handled by the browser's WebHID device picker.</p>
+        <ul class="meta">
+          <li><span class="k">Connect</span><span>Click <strong>Connect Device</strong> inside the mouse hub and pick your mouse/dongle.</span></li>
+          <li><span class="k">Beast X v1</span><span>Original Beast X 4K uses the local bridge page (USB cable or 4K dongle).</span></li>
+          <li><span class="k">Runs in</span><span>Embedded view in this launcher &mdash; independent from the keyboard.</span></li>
+        </ul>
+        <div class="spacer"></div>
+        <div class="card-actions">
+          <a class="btn small primary" href="/mouse/" data-open-view="mouse">Open mouse settings</a>
+          <a class="btn small ghost" href="/mouse/beastx.html" data-open-view="beastx">Beast X 4K (v1)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="icon purple" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="7" width="19" height="10" rx="2.5"/>
+              <path d="M6 11h.01M9 11h.01M12 11h.01M15 11h.01M18 11h.01M7 14h10"/>
+            </svg>
+          </div>
+          <span class="tag purple">Keyboard</span>
+        </div>
+        <h3>GearHub (QMK Top V4)</h3>
+        <p class="desc">Open the keyboard web configurator mirror. It uses its own browser connection flow, separate from the mouse.</p>
+        <ul class="meta">
+          <li><span class="k">Connect</span><span>Use the keyboard page's own connect/pair flow when prompted by the browser.</span></li>
+          <li><span class="k">Independent</span><span>Keyboard connection does not share state with the mouse configurator.</span></li>
+          <li><span class="k">Runs in</span><span>Embedded view in this launcher &mdash; switch devices without losing connections.</span></li>
+        </ul>
+        <div class="spacer"></div>
+        <div class="card-actions">
+          <a class="btn small primary" href="/keyboard/" data-open-view="keyboard">Open keyboard settings</a>
+        </div>
+      </article>
+
+      <article class="card card-wide">
+        <div class="wide-left">
+          <div class="icon gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="6" width="19" height="12" rx="2.5"/>
+              <path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h7"/>
+              <circle cx="17" cy="15" r="3.2"/>
+              <path d="M19.3 17.3 22 20"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Testing tools</h3>
+            <p class="desc">Keyboard key tester and diagnostics. Opens the keyboard testing page right here in the launcher.</p>
+          </div>
+        </div>
+        <div class="wide-right">
+          <span class="tag gold">Diagnostics</span>
+          <a class="btn small primary" href="/keyboard/#/keyboard-testing" data-open-view="testing">Open testing tools</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="note">
+      <strong>How to use:</strong> pick <em>Mouse settings</em>, <em>Keyboard settings</em> or <em>Testing tools</em> above; the page loads inside the launcher.
+      Use the <strong>Launcher</strong> button (or press <strong>Esc</strong>) to return to this page.
+      You can switch between mouse, keyboard, Beast X and testing tools from the bar at the top while each connection stays alive.
+    </div>
+
+    <div class="footer">
+      <div>Tip: keep this launcher window/server running while using either configurator.</div>
+      <div>Local URLs: <code>/mouse/</code> <code>/keyboard/</code></div>
+    </div>
+  </div>
+
+  <section id="app" aria-hidden="true">
+    <div class="appbar">
+      <button type="button" class="navbtn" id="backBtn" title="Back to launcher (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        <span class="navbtn-label">Launcher</span>
+      </button>
+
+      <div class="seg" role="tablist" aria-label="Device settings">
+        <button type="button" class="seg-btn" role="tab" data-view="mouse">
+          <span class="seg-dot blue" aria-hidden="true"></span>Mouse
+        </button>
+        <button type="button" class="seg-btn" role="tab" data-view="keyboard">
+          <span class="seg-dot purple" aria-hidden="true"></span>Keyboard
+        </button>
+        <button type="button" class="seg-btn" role="tab" data-view="beastx">
+          <span class="seg-dot green" aria-hidden="true"></span>Beast X 4K
+        </button>
+        <button type="button" class="seg-btn" role="tab" data-view="testing">
+          <span class="seg-dot gold" aria-hidden="true"></span>Testing tools
+        </button>
+      </div>
+
+      <div class="appbar-spacer"></div>
+
+      <div class="appbar-meta">
+        <strong id="appTitle">Mouse settings</strong>
+        <span id="appSub">WLmouse Web Hub</span>
+      </div>
+
+      <div class="appbar-actions">
+        <button type="button" class="navbtn icon" id="reloadBtn" title="Reload this configurator" aria-label="Reload this configurator">&#8635;</button>
+        <a class="navbtn" id="openTab" href="/mouse/" target="_blank" rel="noopener" title="Open this configurator in a separate window">
+          <span class="navbtn-label">New window</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="frames" id="frames"></div>
+  </section>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var VIEWS = {
+        mouse: {
+          title: "Mouse settings",
+          sub: "WLmouse Web Hub",
+          src: "/mouse/",
+          label: "mouse settings"
+        },
+        keyboard: {
+          title: "Keyboard settings",
+          sub: "GearHub \u00b7 QMK Top V4",
+          src: "/keyboard/",
+          label: "keyboard settings"
+        },
+        beastx: {
+          title: "Beast X 4K (v1)",
+          sub: "Local HID bridge",
+          src: "/mouse/beastx.html",
+          label: "Beast X settings"
+        },
+        testing: {
+          title: "Testing tools",
+          sub: "Keyboard key tester",
+          src: "/keyboard/#/keyboard-testing",
+          label: "testing tools"
+        }
+      };
+
+      var home = document.getElementById("home");
+      var app = document.getElementById("app");
+      var framesRoot = document.getElementById("frames");
+      var backBtn = document.getElementById("backBtn");
+      var reloadBtn = document.getElementById("reloadBtn");
+      var openTab = document.getElementById("openTab");
+      var appTitle = document.getElementById("appTitle");
+      var appSub = document.getElementById("appSub");
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
+
+      var frames = Object.create(null);   // view -> { wrap, iframe, loading }
+      var currentView = null;
+      var pushedFromHome = false;
+
+      function viewFromHash() {
+        var raw = String(location.hash || "").replace(/^#\/?/, "").split(/[?&]/)[0];
+        return Object.prototype.hasOwnProperty.call(VIEWS, raw) ? raw : null;
+      }
+
+      function ensureFrame(view) {
+        if (frames[view]) return frames[view];
+
+        var def = VIEWS[view];
+        var wrap = document.createElement("div");
+        wrap.className = "frame";
+        wrap.setAttribute("data-view", view);
+
+        var iframe = document.createElement("iframe");
+        iframe.title = def.title;
+        iframe.setAttribute("allow", "hid; usb; serial; clipboard-read; clipboard-write; fullscreen; gamepad; unload");
+        iframe.setAttribute("allowfullscreen", "");
+
+        var loading = document.createElement("div");
+        loading.className = "frame-loading";
+        var spinner = document.createElement("span");
+        spinner.className = "spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        var text = document.createElement("span");
+        text.textContent = "Loading " + def.label + "\u2026";
+        loading.appendChild(spinner);
+        loading.appendChild(text);
+
+        iframe.addEventListener("load", function () {
+          loading.classList.add("done");
+        });
+
+        wrap.appendChild(iframe);
+        wrap.appendChild(loading);
+        framesRoot.appendChild(wrap);
+
+        iframe.src = def.src;
+        frames[view] = { wrap: wrap, iframe: iframe, loading: loading };
+        return frames[view];
+      }
+
+      function markTabs(view) {
+        for (var i = 0; i < tabs.length; i++) {
+          var active = tabs[i].getAttribute("data-view") === view;
+          tabs[i].classList.toggle("active", active);
+          tabs[i].setAttribute("aria-selected", active ? "true" : "false");
+        }
+      }
+
+      function openView(view, fromHome) {
+        if (!VIEWS[view]) return;
+        var def = VIEWS[view];
+        var wasOpen = currentView !== null;
+
+        ensureFrame(view);
+        currentView = view;
+
+        Object.keys(frames).forEach(function (key) {
+          frames[key].wrap.classList.toggle("active", key === view);
+        });
+
+        home.inert = true;
+        home.setAttribute("aria-hidden", "true");
+        app.removeAttribute("aria-hidden");
+        document.body.classList.add("app-open");
+
+        appTitle.textContent = def.title;
+        appSub.textContent = def.sub;
+        openTab.setAttribute("href", def.src);
+        reloadBtn.setAttribute("data-view", view);
+        markTabs(view);
+
+        if (fromHome && !wasOpen && !pushedFromHome) {
+          // First entry from the front page: create a history entry so the
+          // browser Back button (and our back button) returns here.
+          history.pushState({ gearhubView: view }, "", "#/" + view);
+          pushedFromHome = true;
+        } else if (!history.state || history.state.gearhubView !== view) {
+          // Switching between configurators (or deep-linking) reuses one entry.
+          history.replaceState({ gearhubView: view }, "", "#/" + view);
+        }
+
+        window.scrollTo(0, 0);
+      }
+
+      function closeView() {
+        if (!currentView) return;
+        currentView = null;
+
+        document.body.classList.remove("app-open");
+        app.setAttribute("aria-hidden", "true");
+        home.inert = false;
+        home.removeAttribute("aria-hidden");
+        markTabs(null);
+      }
+
+      function goBack() {
+        if (pushedFromHome && history.state && history.state.gearhubView) {
+          history.back();
+          return;
+        }
+        // Direct deep link (no launcher entry underneath): just close.
+        closeView();
+        history.replaceState(null, "", location.pathname + location.search);
+        pushedFromHome = false;
+      }
+
+      function syncFromHistory(event) {
+        var stateView = event && event.state && event.state.gearhubView;
+        var view = (stateView && VIEWS[stateView]) ? stateView : viewFromHash();
+
+        if (view) {
+          openView(view, false);
+        } else {
+          closeView();
+          pushedFromHome = false;
+        }
+      }
+
+      // Open from the launcher front page (any element carrying data-open-view).
+      document.addEventListener("click", function (event) {
+        var trigger = event.target && event.target.closest ? event.target.closest("[data-open-view]") : null;
+        if (!trigger) return;
+        if (event.defaultPrevented) return;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        var view = trigger.getAttribute("data-open-view");
+        if (!VIEWS[view]) return;
+
+        event.preventDefault();
+        openView(view, true);
+      });
+
+      // Device switcher inside the embedded view.
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var view = tab.getAttribute("data-view");
+          if (view && view !== currentView) openView(view, true);
+        });
+      });
+
+      backBtn.addEventListener("click", goBack);
+
+      reloadBtn.addEventListener("click", function () {
+        var view = reloadBtn.getAttribute("data-view");
+        if (!view || !frames[view]) return;
+        frames[view].loading.classList.remove("done");
+        frames[view].iframe.src = VIEWS[view].src;
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && currentView) {
+          event.preventDefault();
+          goBack();
+        }
+      });
+
+      window.addEventListener("popstate", syncFromHistory);
+      window.addEventListener("hashchange", syncFromHistory);
+
+      // The embedded pages send these when their own "back to hub" links are clicked.
+      window.addEventListener("message", function (event) {
+        if (event.origin !== location.origin) return;
+        var data = event.data;
+        if (!data || typeof data !== "object") return;
+
+        if (data.type === "gearhub:back") {
+          goBack();
+        } else if (data.type === "gearhub:open" && VIEWS[data.view]) {
+          openView(data.view, true);
+        }
+      });
+
+      var initial = viewFromHash();
+      if (initial) openView(initial, false);
+    })();
+  </script>
+</body>
+</html>
